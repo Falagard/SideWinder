@@ -46,7 +46,7 @@ class HxWellAdapter implements IWebServer implements IWebSocketServer {
 	// SIDEWINDER-CORE-DECOUPLING-S1 (Tasks C/D/E/F/G).
 	//
 	// These three collaborators replace what used to be
-	// `#if haxestack_platform_server` branches naming
+	// `#if sidewinder_app_server` branches naming
 	// `core.IServerConfig`, `app.util.RequestId` and `app.services.ProjectContext`.
 	// The adapter is now configured by composition and has no compile-time
 	// knowledge of any host application.
@@ -145,7 +145,7 @@ class HxWellAdapter implements IWebServer implements IWebSocketServer {
 		// maxWebSocketConnections + httpWorkerHeadroom at construction.
 		config.poolSize = options.workerPoolSize;
 		config.onStart = () -> {
-			// FOOTNOTE-MEDIA-WORKER-S1 Task 11 (Failure B fix): mark every
+			// Child-process fix: mark every
 			// currently-open file descriptor (including the listening socket
 			// that was just bound+listen()'d inside SocketDriver.start(),
 			// strictly before this callback fires) close-on-exec, so no
@@ -157,7 +157,7 @@ class HxWellAdapter implements IWebServer implements IWebSocketServer {
 			// fail. See sidewinder.native.FdUtilNative and the consuming
 			// project's native/fdutil/fdutil_hl.c for the full writeup.
 			// This runs for every server built on HxWellAdapter, not just
-			// FootNote's companion mode.
+			// a host application's companion mode.
 			#if (hl && !macro)
 			try {
 				var marked = sidewinder.native.FdUtilNative.setCloexecOnOpenFds(3);

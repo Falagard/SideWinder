@@ -77,6 +77,9 @@ typedef AutoClientOptions = {
  */
 class AutoClientAsync {
 	// Global cookie jar shared by all async client instances
+	/** Optional: fully qualified name of a host-provided trace recorder class (with a static `instance`). Null disables request tracing. */
+	public static var traceRecorderClassName:String = null;
+
 	public static var globalCookieJar:sidewinder.interfaces.ICookieJar = new sidewinder.data.CookieJar();
 
 	/**
@@ -216,7 +219,7 @@ class AutoClientAsync {
 							
 							var spanId:String = null;
 							var reqStartTime = haxe.Timer.stamp();
-							var recorderClass = Type.resolveClass("haxestack.diagnostics.UiTraceRecorder");
+							var recorderClass = (sidewinder.client.AutoClientAsync.traceRecorderClassName != null) ? Type.resolveClass(sidewinder.client.AutoClientAsync.traceRecorderClassName) : null;
 							var recorderInstance:Dynamic = null;
 							if (recorderClass != null) {
 								recorderInstance = Reflect.getProperty(recorderClass, "instance");
@@ -521,7 +524,7 @@ class AutoClientAsync {
 							// matched by convention: the client always sent the ARGUMENT name.
 							// For @queryParam("afterSequence", "after_sequence") the client sent
 							// `afterSequence=` while the server read `after_sequence` -- the value
-							// silently never arrived. Two live endpoints in HaxeStackPlatform's
+							// silently never arrived. Two live endpoints in a host application's
 							// Shared/ were affected (IApplicationFollowUpExecutionApi's
 							// afterSequence pagination and IAuthService's `q` admin search).
 							//

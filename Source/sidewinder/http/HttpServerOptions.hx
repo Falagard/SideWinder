@@ -12,7 +12,7 @@ package sidewinder.http;
 //   the connection. So N concurrent WebSocket clients permanently consume N
 //   workers. At N == poolSize the server stops answering HTTP *and* stops
 //   accepting new WebSocket connections -- a total deadlock, reproduced at
-//   exactly 10 clients in FOOTNOTE-PEDAL-SERVER-ARCH-EVAL.
+//   exactly 10 clients in an embedded-device evaluation.
 //
 // Two mitigations, applied together:
 //
@@ -42,7 +42,7 @@ class HttpServerOptions implements IHttpServerOptions {
 
 	/**
 	 * Default WebSocket ceiling. Chosen to cover the "1-10 mobile clients"
-	 * target in the FootNote pedal design with margin, while keeping the
+	 * target in an embedded-device design with margin, while keeping the
 	 * implied worker pool small enough that hxcpp GC pause time (which scales
 	 * with registered thread count) stays modest on an SBC.
 	 */

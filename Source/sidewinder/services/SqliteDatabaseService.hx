@@ -182,7 +182,7 @@ class SqliteDatabaseService implements IDatabaseService {
     public static function createWithPath(config:core.IServerConfig, dbPath:String):SqliteDatabaseService {
         // HL GC GUARD. `Type.createEmptyInstance()` is a reflective heap allocation -- the EXACT
         // documented crash mechanism already fixed once in haxe-injection's
-        // ServiceProvider.getServiceArgs() (see HaxeStackPlatform's CLAUDE.md, hx-injection Fix 1:
+        // ServiceProvider.getServiceArgs() (see the host application's notes, hx-injection Fix 1:
         // "ServiceProvider.getServiceArgs() calls Type.createEmptyInstance(type) ... under
         // HL/Rosetta in background threads, the GC fires during this heap allocation and corrupts
         // memory -> SIGSEGV"). This call site is the same operation, unguarded, and is on the
@@ -467,7 +467,7 @@ class SqliteDatabaseService implements IDatabaseService {
      * Closes all active connections and clears the connection pool.
      * Primarily used for integration test isolation.
      *
-     * ROOT CAUSE FIX (FOOTNOTE-LOCAL-S1 Slice 4C shutdown-hang investigation): every normal
+     * ROOT CAUSE FIX (a shutdown-hang investigation): every normal
      * query path (execute()/read(), via acquireLock()/releaseLock()) serializes access to a
      * given dbPath's Connection through that path's own per-dbPath Mutex (getSharedMutex() /
      * getConnectionMutexesMap()) before ever calling conn.request(). This method collected
@@ -503,7 +503,7 @@ class SqliteDatabaseService implements IDatabaseService {
             }
             connections.clear();
             // NOTE: deliberately NOT clearing getConnectionMutexesMap() here (see
-            // FOOTNOTE-LOCAL-S1 Slice 4C final-review fix below). Clearing it would make the
+            // an earlier final-review fix below). Clearing it would make the
             // per-path Mutex objects captured into `mutexesToClose` above unreachable from the
             // map *before* this method acquires them; a concurrent thread still mid-query under
             // acquireLock()/releaseLock() would then, on releaseLock(), call getSharedMutex()

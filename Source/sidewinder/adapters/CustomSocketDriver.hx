@@ -20,7 +20,7 @@ class CustomSocketDriver extends SocketDriver {
 	// SIDEWINDER-CORE-DECOUPLING-S1 (Task C): transport limits arrive by
 	// constructor injection instead of `DI.get(core.IServerConfig)` on every
 	// request. That removed this class's dependency on both the
-	// HaxeStackPlatform Server application AND on hx-injection.
+	// the host Server application AND on hx-injection.
 	private var options:IHttpServerOptions;
 
 	// Task K: refuses WebSocket upgrades past the configured ceiling so
@@ -83,7 +83,7 @@ class CustomSocketDriver extends SocketDriver {
 					// was evaluated there, after the upgrade had already been granted, so a
 					// rejected client held a live upgraded connection and the only remedy left was
 					// session.close() -- whose observability to the peer depends on OS
-					// socket-close timing rather than on the protocol (a HaxeStackPlatform Linux
+					// socket-close timing rather than on the protocol (a downstream Linux
 					// integration test failed 4/4 runs on exactly that). It also left the queued
 					// Open event free to dispatch onReady() for a connection that had just been
 					// refused, because nothing marks a session rejected.

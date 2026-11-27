@@ -1,7 +1,7 @@
 package sidewinder.native;
 
 /**
- * HashLink native bindings for fdutil (FOOTNOTE-MEDIA-WORKER-S1 Task 11,
+ * HashLink native bindings for fdutil (a host-application media worker,
  * Failure B fix — companion listener socket inherited by every spawned
  * child process because HashLink's std sys.net.Socket is never marked
  * FD_CLOEXEC).
@@ -34,7 +34,7 @@ class FdUtilNative {
 	    auto-defined by lime's own build-tool invocation (`lime build hl` / `lime test`
 	    inject them into the generated compiler args), NOT by plain `haxe some.hxml`
 	    compiles. `Server/headless.hxml` -- the actual production companion build, the
-	    exact artifact FootNoteStudio's companion launcher spawns -- is a plain `haxe`
+	    exact artifact a host application's companion launcher spawns -- is a plain `haxe`
 	    compile with no lime build-tool driver involved, so it never gets `-D mac` even
 	    on a real macOS machine. Gating on `#if mac` here previously meant the FD_CLOEXEC
 	    fix silently compiled to a no-op on the one build target it most needed to apply

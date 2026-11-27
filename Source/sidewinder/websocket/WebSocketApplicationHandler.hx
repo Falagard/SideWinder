@@ -16,7 +16,7 @@ import sidewinder.routing.Router.Request;
 // This is purely additive: register it with
 // `adapter.setWebSocketHandler(new WebSocketApplicationHandler(adapter, myApp))`.
 // Nothing about the adapter's dispatch changes, so existing
-// `IWebSocketHandler` implementations -- including HaxeStackPlatform's
+// `IWebSocketHandler` implementations -- including a host application's
 // `app.api.WebSocketHandler` and `RelayWebSocketHandler` -- are untouched.
 //
 // The `hl.Bytes` vs `haxe.io.Bytes` conversion happens HERE, once, instead of

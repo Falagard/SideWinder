@@ -65,10 +65,10 @@ class AutoRouter {
 					}
 
 					// SIDEWINDER-CORE-DECOUPLING-S1 (Task B): `ListQuery` is a
-					// HaxeStackPlatform application type. Gate it exactly as the
+					// host application type. Gate it exactly as the
 					// ProjectContext reference below already is, so the routing
 					// core never emits an `app.*` reference into a standalone build.
-					#if haxestack_platform_server
+					#if sidewinder_app_server
 					new app.models.ListQuery(__page, __pageSize, __search, __sortBy, __sortDir);
 					#else
 					{ page: __page, pageSize: __pageSize, search: __search, sortBy: __sortBy, sortDir: __sortDir };
@@ -345,7 +345,7 @@ class AutoRouter {
 											}
 											if (!__hasPerm) {
 												try {
-													#if haxestack_platform_server
+													#if sidewinder_app_server
 													var __ctx = sidewinder.core.DI.get(app.services.ProjectContext);
 													if (__ctx != null && __ctx.isAdminRequest) { __hasPerm = true; }
 													#end

@@ -8,7 +8,7 @@ package sidewinder.http;
 // WITHOUT depending on any host application's configuration type. Before this
 // existed, `CustomSocketDriver` did `DI.get(core.IServerConfig)` on every
 // request -- which meant (a) the transport could not be used without the
-// HaxeStackPlatform Server application on the classpath, and (b) DI was
+// host Server application on the classpath, and (b) DI was
 // mandatory just to host an HTTP endpoint.
 //
 // Everything here is genuinely transport-level. Application configuration
