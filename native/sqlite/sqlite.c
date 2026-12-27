@@ -58,6 +58,22 @@ static void HL_NAME(finalize_request)(sqlite_result *r, bool exc ) {
 	r->names = NULL;
 	r->bools = NULL;
 }
+
+/**
+	Releases a request that is refused before it became db->last. Clears r->r and r->db, so that the GC finalizer does not
+	release the statement a second time. Leaves db->last alone: it is an earlier result, which may still be read.
+**/
+static void HL_NAME(discard_request)(sqlite_result *r) {
+	sqlite3_finalize(r->r);
+	r->r = NULL;
+	r->db = NULL;
+	r->done = 1;
+	free(r->names);
+	free(r->bools);
+	r->names = NULL;
+	r->bools = NULL;
+}
+
 static void HL_NAME(finalize_result)(sqlite_result *r ) {
 	if (r && r->db) HL_NAME(finalize_request)(r, false);
 }
@@ -162,7 +178,7 @@ HL_PRIM sqlite_result *HL_NAME(request)(sqlite_database *db, vbyte *sql ) {
 		for(j=0;j<i;j++)
 			if( r->names[j] == id ) {
 				if( strcmp(sqlite3_column_name16(r->r,i), sqlite3_column_name16(r->r,j)) == 0 ) {
-					sqlite3_finalize(r->r);
+					HL_NAME(discard_request)(r);
 					hl_buffer *b = hl_alloc_buffer();
 					hl_buffer_str(b, USTR("SQLite error: Same field is two times in the request: "));
 					hl_buffer_str(b, (uchar*)sql);
@@ -175,7 +191,7 @@ HL_PRIM sqlite_result *HL_NAME(request)(sqlite_database *db, vbyte *sql ) {
 					hl_buffer_str(b, USTR(" and "));
 					hl_buffer_str(b, sqlite3_column_name16(r->r,j));
 
-					sqlite3_finalize(r->r);
+					HL_NAME(discard_request)(r);
 					hl_error("%s",hl_buffer_content(b, NULL));
 				}
 			}
