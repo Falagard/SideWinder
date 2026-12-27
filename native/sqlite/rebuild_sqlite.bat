@@ -29,9 +29,8 @@ cl /O2 /I "%HL_INCLUDE%" /I . /LD /Fe%OUT% %FLAGS% sqlite.c sqlite3.c "%HL_LIB%"
 if %ERRORLEVEL% EQU 0 (
     echo Build Success: %OUT%
     echo.
-    echo Copying to SideWinder prebuilt locations...
-    if not exist "..\civetweb\prebuilt\windows" mkdir "..\civetweb\prebuilt\windows"
-    copy /Y sqlite.hdll ..\civetweb\prebuilt\windows\sqlite.hdll
+    echo Copying to native\sqlite\windows...
+    copy /Y sqlite.hdll windows\sqlite.hdll
 ) else (
     echo Build Failed!
 )
